@@ -1,0 +1,21 @@
+import React, { useState } from "react";
+import FeedbackCard from "./FeedbackCard";
+
+const FeedbackSystem = () => {
+  const allAspects = ['Readability', 'Performance', 'Security', 'Documentation', 'Testing'] 
+  return (
+    <div className="my-0 mx-auto text-center w-mx-1200">
+      <div className="flex wrap justify-content-center mt-30 gap-30">
+        {Array.isArray(allAspects) && allAspects.map((items, index) => {
+          return (
+            <div key={index}>
+              <FeedbackCard item={items} index={index} />
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  );
+};
+
+export default FeedbackSystem;

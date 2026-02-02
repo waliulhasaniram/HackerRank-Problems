@@ -1,0 +1,34 @@
+import { useState } from "react";
+
+const FeedbackCard =({item, index})=> {
+  const [upvote, setUpvote] = useState(0);
+  const [downvote, setDownvote] = useState(0);
+  const handleUpvote =()=> {
+    setUpvote(pre=> (pre+=1))
+  }
+  const handleDownvote =()=> {
+    setDownvote(pre=> (pre+=1))
+  }
+
+  return <>
+        <div className="pa-10 w-300 card">
+          <h2>{item}</h2>
+          <div className="flex my-30 mx-0 justify-content-around">
+            <button onClick={handleUpvote} className="py-10 px-15" data-testid={`upvote-btn-${index}`}>
+              👍 Upvote
+            </button>
+            <button onClick={handleDownvote} className="py-10 px-15 danger" data-testid={`downvote-btn-${index}`}>
+              👎 Downvote
+            </button>
+          </div>
+          <p className="my-10 mx-0" data-testid={`upvote-count-${index}`}>
+            Upvotes: <strong>{upvote}</strong>
+          </p>
+          <p className="my-10 mx-0" data-testid={`downvote-count-${index}`}>
+            Downvotes: <strong>{downvote}</strong>
+          </p>
+
+        </div>
+  </>
+}
+export default FeedbackCard;

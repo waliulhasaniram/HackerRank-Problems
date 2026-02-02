@@ -1,0 +1,68 @@
+import React, { useState } from "react";
+
+const FeedbackSystem = () => {
+  const allAspects = [
+    "Readability",
+    "Performance",
+    "Security",
+    "Documentation",
+    "Testing",
+  ];
+
+  // state as an array of objects
+  const [feedback, setFeedback] = useState(
+    allAspects.map(() => ({ upvote: 0, downvote: 0 }))
+  );
+
+  const handleUpvoteClick = (index) => {
+    setFeedback((prev) =>
+      prev.map((item, i) =>
+        i === index ? { ...item, upvote: item.upvote + 1 } : item
+      )
+    );
+  };
+
+  const handleDownvoteClick = (index) => {
+    setFeedback((prev) =>
+      prev.map((item, i) =>
+        i === index ? { ...item, downvote: item.downvote + 1 } : item
+      )
+    );
+  };
+
+  return (
+    <div className="my-0 mx-auto text-center w-mx-1200">
+      <div className="flex wrap justify-content-center mt-30 gap-30">
+        {allAspects.map((aspect, index) => (
+          <div key={index} className="pa-10 w-300 card">
+            <h2>{aspect}</h2>
+            <div className="flex my-30 mx-0 justify-content-around">
+              <button
+                onClick={() => handleUpvoteClick(index)}
+                className="py-10 px-15"
+                data-testid={`upvote-btn-${index}`}
+              >
+                👍 Upvote
+              </button>
+              <button
+                onClick={() => handleDownvoteClick(index)}
+                className="py-10 px-15 danger"
+                data-testid={`downvote-btn-${index}`}
+              >
+                👎 Downvote
+              </button>
+            </div>
+            <p className="my-10 mx-0" data-testid={`upvote-count-${index}`}>
+              Upvotes: <strong>{feedback[index].upvote}</strong>
+            </p>
+            <p className="my-10 mx-0" data-testid={`downvote-count-${index}`}>
+              Downvotes: <strong>{feedback[index].downvote}</strong>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default FeedbackSystem;
